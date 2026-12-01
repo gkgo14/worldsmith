@@ -2,7 +2,10 @@
 
 **One agent, infinite worlds.**
 
-[Project page](https://gkgo14.github.io/worldsmith/) · Paper (coming soon) · arXiv (coming soon)
+[Project page](https://gkgo14.github.io/worldsmith/) · [Paper](https://arxiv.org/pdf/2611.38609) · [arXiv](https://arxiv.org/abs/2611.38609)
+
+Ke Gui, Ru Zhang, Saining Zhang, Weibin Yun, Henghaofan Zhang, Junhao Chen, Yuanbo Lyu, Peilin Yang, Jiarui Guo,
+Jiawei Weng, Hao Zhao, Huimin Lu
 
 > [!IMPORTANT]
 > **This is a preview release, not the full code.** It contains the algorithmic components of WorldSmith (Eqs. 1–4
@@ -173,9 +176,14 @@ docs/           source of the project page (served by GitHub Pages)
 ## Citation
 
 ```bibtex
-@article{worldsmith2026,
-  title  = {WorldSmith: Unified Agentic 3D and 4D Content Creation},
-  year   = {2026}
+@misc{gui2026worldsmithunifiedagentic3d,
+      title={WorldSmith: Unified Agentic 3D and 4D Content Creation},
+      author={Ke Gui and Ru Zhang and Saining Zhang and Weibin Yun and Henghaofan Zhang and Junhao Chen and Yuanbo Lyu and Peilin Yang and Jiarui Guo and Jiawei Weng and Hao Zhao and Huimin Lu},
+      year={2026},
+      eprint={2611.38609},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2611.38609},
 }
 ```
 

@@ -14,10 +14,11 @@ assets/fonts            Fraunces (display), Figtree (text), JetBrains Mono (labe
 googlee9807486bfb22992.html   Google Search Console ownership file; keep it, or verification lapses
 ```
 
-## Before going public
-- `index.html`: the Paper and arXiv buttons. Replace `href="#"` and remove the `soon` class
-  and the `<span class="tag">soon</span>` on each. The Code button already links to this repository.
-- No author names appear anywhere on purpose (hero and BibTeX).
+## Links, authors and citation
+- Hero buttons: Paper → `https://arxiv.org/pdf/2611.38609`, arXiv → `https://arxiv.org/abs/2611.38609`,
+  Code → this repository.
+- The author list under the tagline (`.authors`) and the BibTeX block follow the arXiv listing of 2611.38609;
+  update both together if the author list changes.
 
 ## Things that depend on the media
 - Reel chapters: `data-s` / `data-e` on the `.chap` buttons (seconds in `reel.mp4`).
