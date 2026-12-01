@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#0e0c20">
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/video/reel.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff8a45'/%3E%3Cpath d='M7 12h18l-3 4h-4v5h4v3H10v-3h4v-5h-4z' fill='%230e0c20'/%3E%3C/svg%3E">
 </head>
@@ -65,7 +66,7 @@
     <div class="reel" id="reel" data-bulbs>
       <div class="player" id="player" tabindex="-1">
         <div class="reel-screen">
-          <video id="reelVideo" src="assets/video/reel.mp4" poster="assets/video/reel.jpg" autoplay muted loop playsinline preload="metadata" aria-label="WorldSmith overview reel"></video>
+          <video id="reelVideo" src="assets/video/reel.mp4" poster="assets/video/reel.webp" autoplay muted loop playsinline preload="metadata" aria-label="WorldSmith overview reel"></video>
         </div>
         <div class="pc" id="pc">
           <div class="scrub" id="scrub">
@@ -91,7 +92,7 @@
               </div>
             </div>
             <button class="pc-b" id="pcPip" aria-label="Picture in picture" hidden></button>
-            <a class="pc-b" id="pcDl" href="assets/video/reel.mp4" download="worldsmith_demo.mp4" aria-label="Download video"></a>
+            <a class="pc-b" id="pcDl" href="assets/video/reel_hq.mp4" download="worldsmith_demo.mp4" aria-label="Download video"></a>
             <button class="pc-b" id="pcFs" aria-label="Full screen"></button>
           </div>
         </div>
@@ -121,7 +122,7 @@
 
     <figure class="paper-fig sk rv" id="teaser" style="--c:var(--lamp)">
       <span class="sk-tab">The whole night carnival, made by one agent</span>
-      <img class="zoomable" src="assets/img/teaser.jpg" width="2400" height="1376" loading="lazy" alt="WorldSmith results: multi-turn editing, a night-carnival 3D scene, a rigged and animated character, surface emission on six assets, and four frames of the carnival brought to life as a 4D scene">
+      <img class="zoomable" src="assets/img/teaser.webp" width="2400" height="1376" loading="lazy" alt="WorldSmith results: multi-turn editing, a night-carnival 3D scene, a rigged and animated character, surface emission on six assets, and four frames of the carnival brought to life as a 4D scene">
     </figure>
   </div>
 </section>
@@ -161,7 +162,7 @@
 
     <figure class="paper-fig sk rv" style="--c:var(--c-edit)">
       <span class="sk-tab">Method overview</span>
-      <img class="zoomable" src="assets/img/pipeline.jpg" width="2400" height="1380" loading="lazy" alt="Method overview: a shared agent loop (VLM agent writes code and tool calls, executes in Blender, renders and inspects, revises) drives asset creation (3D editing, rig-based animation, surface emission) and scene creation (3D scenes, 4D scenes that reuse the animation agent)">
+      <img class="zoomable" src="assets/img/pipeline.webp" width="2400" height="1380" loading="lazy" alt="Method overview: a shared agent loop (VLM agent writes code and tool calls, executes in Blender, renders and inspects, revises) drives asset creation (3D editing, rig-based animation, surface emission) and scene creation (3D scenes, 4D scenes that reuse the animation agent)">
     </figure>
 
     <div class="harness">
@@ -206,8 +207,8 @@
           <div class="bars" data-bars="edit"></div>
         </div>
         <div class="clip-stack">
-          <div class="clip"><video data-src="assets/video/edit_angel.mp4" poster="assets/video/edit_angel.jpg" muted loop playsinline preload="none" aria-label="Four editing turns on a marble angel"></video><span class="stage-label">marble angel · four turns</span></div>
-          <div class="clip"><video data-src="assets/video/edit_miku.mp4" poster="assets/video/edit_miku.jpg" muted loop playsinline preload="none" aria-label="Five editing turns on a figure"></video><span class="stage-label">figure · five turns</span></div>
+          <div class="clip"><video data-src="assets/video/edit_angel.mp4" data-poster="assets/video/edit_angel.jpg" muted loop playsinline preload="none" aria-label="Four editing turns on a marble angel"></video><span class="stage-label">marble angel · four turns</span></div>
+          <div class="clip"><video data-src="assets/video/edit_miku.mp4" data-poster="assets/video/edit_miku.jpg" muted loop playsinline preload="none" aria-label="Five editing turns on a figure"></video><span class="stage-label">figure · five turns</span></div>
         </div>
       </div>
       <details class="table"><summary>Full results · EditHero (457 chains, 2,755 edits, self-rollout)</summary>
@@ -239,8 +240,8 @@
         </div>
         <div class="booth" id="booth">
           <div class="booth-stage">
-            <img class="e-in" id="emitIn" src="assets/img/emit_lamp_in.jpg" alt="Input asset under studio light" width="300" height="300">
-            <img class="e-out" id="emitOut" src="assets/img/emit_lamp_out.jpg" alt="The same asset in the dark with the emission map written by WorldSmith" width="300" height="300">
+            <img loading="lazy" decoding="async" class="e-in" id="emitIn" src="assets/img/emit_lamp_in.jpg" alt="Input asset under studio light" width="300" height="300">
+            <img loading="lazy" decoding="async" class="e-out" id="emitOut" src="assets/img/emit_lamp_out.jpg" alt="The same asset in the dark with the emission map written by WorldSmith" width="300" height="300">
             <span class="stage-label" id="emitLabel">input</span>
           </div>
           <button class="switch" id="emitSwitch" role="switch" aria-checked="false" aria-label="Turn the emission on">
@@ -248,7 +249,7 @@
             <span class="sw-text">flip the switch</span>
           </button>
           <div class="gal-row" role="group" aria-label="Choose an asset">
-            <button class="gal-btn on" data-a="assets/img/emit_lamp_in.jpg" data-b="assets/img/emit_lamp_out.jpg"><img src="assets/img/emit_lamp_out.jpg" alt=""><span>desk lamp</span></button>
+            <button class="gal-btn on" data-a="assets/img/emit_lamp_in.jpg" data-b="assets/img/emit_lamp_out.jpg"><img loading="lazy" decoding="async" src="assets/img/emit_lamp_out.jpg" alt=""><span>desk lamp</span></button>
             <button class="gal-btn" data-a="assets/img/emit_helmet_in.jpg" data-b="assets/img/emit_helmet_out.jpg"><img src="assets/img/emit_helmet_out.jpg" alt="" loading="lazy"><span>helmet</span></button>
             <button class="gal-btn" data-a="assets/img/emit_mushrooms_in.jpg" data-b="assets/img/emit_mushrooms_out.jpg"><img src="assets/img/emit_mushrooms_out.jpg" alt="" loading="lazy"><span>mushrooms</span></button>
             <button class="gal-btn" data-a="assets/img/emit_cottage_in.jpg" data-b="assets/img/emit_cottage_out.jpg"><img src="assets/img/emit_cottage_out.jpg" alt="" loading="lazy"><span>cottage</span></button>
@@ -282,19 +283,19 @@
           <div class="bars" data-bars="anim"></div>
         </div>
         <div class="clip-pair">
-          <div class="clip sq"><video data-src="assets/video/anim_boy.mp4" poster="assets/video/anim_boy.jpg" muted loop playsinline preload="none" aria-label="Rigged character walking and waving"></video><span class="stage-label">character · walk and wave</span></div>
-          <div class="clip sq"><video data-src="assets/video/anim_wheel.mp4" poster="assets/video/anim_wheel.jpg" muted loop playsinline preload="none" aria-label="Rigged Ferris wheel spinning with hinged cabins"></video><span class="stage-label">object · spinning wheel</span></div>
+          <div class="clip sq"><video data-src="assets/video/anim_boy.mp4" data-poster="assets/video/anim_boy.jpg" muted loop playsinline preload="none" aria-label="Rigged character walking and waving"></video><span class="stage-label">character · walk and wave</span></div>
+          <div class="clip sq"><video data-src="assets/video/anim_wheel.mp4" data-poster="assets/video/anim_wheel.jpg" muted loop playsinline preload="none" aria-label="Rigged Ferris wheel spinning with hinged cabins"></video><span class="stage-label">object · spinning wheel</span></div>
         </div>
       </div>
       <div class="cast" id="cast">
         <p class="cast-lede">The carnival cast, rigged and animated. <span>Hover one to make it hurry.</span></p>
         <div class="cast-row">
-          <figure class="puppet" tabindex="0" style="--d:0s"><div class="flip" style="background-image:url(assets/img/cast_bear.jpg)" role="img" aria-label="Six animated frames of the rigged puppy"></div><figcaption>puppy</figcaption></figure>
-          <figure class="puppet" tabindex="0" style="--d:-.3s"><div class="flip" style="background-image:url(assets/img/cast_knight.jpg)" role="img" aria-label="Six animated frames of the rigged viking"></div><figcaption>viking</figcaption></figure>
-          <figure class="puppet" tabindex="0" style="--d:-.6s"><div class="flip" style="background-image:url(assets/img/cast_loaf.jpg)" role="img" aria-label="Six animated frames of the rigged toast"></div><figcaption>toast</figcaption></figure>
-          <figure class="puppet" tabindex="0" style="--d:-.9s"><div class="flip" style="background-image:url(assets/img/cast_ogre.jpg)" role="img" aria-label="Six animated frames of the rigged giant chef"></div><figcaption>giant chef</figcaption></figure>
-          <figure class="puppet" tabindex="0" style="--d:-.2s"><div class="flip" style="background-image:url(assets/img/cast_girl.jpg)" role="img" aria-label="Six animated frames of the rigged girl"></div><figcaption>girl</figcaption></figure>
-          <figure class="puppet" tabindex="0" style="--d:-.5s"><div class="flip" style="background-image:url(assets/img/cast_critter.jpg)" role="img" aria-label="Six animated frames of the rigged rock critter"></div><figcaption>rock critter</figcaption></figure>
+          <figure class="puppet" tabindex="0" style="--d:0s"><div class="flip" data-bg="assets/img/cast_bear.jpg" role="img" aria-label="Six animated frames of the rigged puppy"></div><figcaption>puppy</figcaption></figure>
+          <figure class="puppet" tabindex="0" style="--d:-.3s"><div class="flip" data-bg="assets/img/cast_knight.jpg" role="img" aria-label="Six animated frames of the rigged viking"></div><figcaption>viking</figcaption></figure>
+          <figure class="puppet" tabindex="0" style="--d:-.6s"><div class="flip" data-bg="assets/img/cast_loaf.jpg" role="img" aria-label="Six animated frames of the rigged toast"></div><figcaption>toast</figcaption></figure>
+          <figure class="puppet" tabindex="0" style="--d:-.9s"><div class="flip" data-bg="assets/img/cast_ogre.jpg" role="img" aria-label="Six animated frames of the rigged giant chef"></div><figcaption>giant chef</figcaption></figure>
+          <figure class="puppet" tabindex="0" style="--d:-.2s"><div class="flip" data-bg="assets/img/cast_girl.jpg" role="img" aria-label="Six animated frames of the rigged girl"></div><figcaption>girl</figcaption></figure>
+          <figure class="puppet" tabindex="0" style="--d:-.5s"><div class="flip" data-bg="assets/img/cast_critter.jpg" role="img" aria-label="Six animated frames of the rigged rock critter"></div><figcaption>rock critter</figcaption></figure>
         </div>
       </div>
       <details class="table"><summary>Full results · Motion-80 (64 short + 16 long sequences)</summary>
@@ -324,14 +325,14 @@
         </div>
         <div data-gallery>
           <div class="wipe sq" data-wipe style="--x:50%">
-            <img data-a src="assets/img/scene_901_in.jpg" alt="Input image" width="508" height="508">
-            <div class="top"><img data-b src="assets/img/scene_901_out.jpg" alt="Scene reconstructed by WorldSmith from the input camera, every object a separate instance" width="508" height="508"></div>
+            <img loading="lazy" decoding="async" data-a src="assets/img/scene_901_in.jpg" alt="Input image" width="508" height="508">
+            <div class="top"><img loading="lazy" decoding="async" data-b src="assets/img/scene_901_out.jpg" alt="Scene reconstructed by WorldSmith from the input camera, every object a separate instance" width="508" height="508"></div>
             <input type="range" min="0" max="100" value="50" aria-label="Compare input image and reconstruction">
             <div class="handle"></div>
             <span class="stage-label">input</span><span class="stage-label r">WorldSmith</span>
           </div>
           <div class="gal-row" role="group" aria-label="Choose a scene">
-            <button class="gal-btn on" data-a="assets/img/scene_901_in.jpg" data-b="assets/img/scene_901_out.jpg"><img src="assets/img/scene_901_out.jpg" alt=""><span>living room</span></button>
+            <button class="gal-btn on" data-a="assets/img/scene_901_in.jpg" data-b="assets/img/scene_901_out.jpg"><img loading="lazy" decoding="async" src="assets/img/scene_901_out.jpg" alt=""><span>living room</span></button>
             <button class="gal-btn" data-a="assets/img/scene_900_in.jpg" data-b="assets/img/scene_900_out.jpg"><img src="assets/img/scene_900_out.jpg" alt="" loading="lazy"><span>lawn</span></button>
             <button class="gal-btn" data-a="assets/img/scene_902_in.jpg" data-b="assets/img/scene_902_out.jpg"><img src="assets/img/scene_902_out.jpg" alt="" loading="lazy"><span>bike &amp; bench</span></button>
             <button class="gal-btn" data-a="assets/img/scene_903_in.jpg" data-b="assets/img/scene_903_out.jpg"><img src="assets/img/scene_903_out.jpg" alt="" loading="lazy"><span>piano</span></button>
@@ -379,9 +380,9 @@
           </div>
           <p class="films-lede">Animated-film clips. Drag to compare the input with our 4D scene.</p>
           <div class="film-picker" id="filmPicker" role="group" aria-label="Choose a clip">
-            <button class="film-btn on" data-film="905"><span class="th" style="background-image:url(assets/video/film_905.jpg)"></span>Nursery</button>
-            <button class="film-btn" data-film="906"><span class="th" style="background-image:url(assets/video/film_906.jpg)"></span>Toy workshop</button>
-            <button class="film-btn" data-film="908"><span class="th" style="background-image:url(assets/video/film_908.jpg)"></span>Music room</button>
+            <button class="film-btn on" data-film="905"><span class="th" data-bg="assets/video/film_905.jpg"></span>Nursery</button>
+            <button class="film-btn" data-film="906"><span class="th" data-bg="assets/video/film_906.jpg"></span>Toy workshop</button>
+            <button class="film-btn" data-film="908"><span class="th" data-bg="assets/video/film_908.jpg"></span>Music room</button>
           </div>
           <video id="filmVideo" muted loop playsinline preload="auto" hidden></video>
         </div>

@@ -175,6 +175,17 @@
     });
   }
 
+  /* ---------- deferred posters and backgrounds: fetched only when they come near the screen,
+     so the hero reel gets the bandwidth while the page opens ---------- */
+  const near = new IntersectionObserver((es, io) => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    if (el.dataset.poster) el.poster = el.dataset.poster;
+    if (el.dataset.bg) el.style.backgroundImage = `url(${el.dataset.bg})`;
+    io.unobserve(el);
+  }), { rootMargin: '600px 0px' });
+  $$('[data-poster], [data-bg]').forEach(el => near.observe(el));
+
   /* ---------- lazy videos: load and play only while visible ---------- */
   const vio = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
